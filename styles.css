@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: #1c2a3a;
+  background: linear-gradient(160deg, #e8f1fb, #fbe9e1); min-height: 100vh; }
+a { color: inherit; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.8rem; margin: 8px 0 12px; }
+h2 { font-size: 1.2rem; margin: 24px 0 12px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+  background: #2f6fb3; color: #fff; }
+.topbar a { text-decoration: none; }
+.logo { font-weight: 700; font-size: 1.2rem; }
+.topbar nav a { margin-left: 16px; padding: 10px 4px; display: inline-block; }
+.hero { padding: 16px 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 18px; border-radius: 10px; border: 1px solid #2f6fb3; background: #fff;
+  color: #2f6fb3; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn.primary { background: #2f6fb3; color: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input, .filters select { flex: 1 1 180px; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid #b9c7d6; font: inherit; background: #fff; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { display: block; background: rgba(255,255,255,.85); border-radius: 14px; padding: 16px;
+  text-decoration: none; border: 1px solid #dde6ef; }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.card h3 { margin: 0; font-size: 1.05rem; }
+.muted { color: #5b6b7c; }
+.badge { white-space: nowrap; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.badge.ok { background: #dff5e5; color: #1d6b35; }
+.badge.low { background: #fff1d6; color: #8a5a00; }
+.badge.full { background: #fbe0e0; color: #9b1c1c; }
+.state { background: rgba(255,255,255,.85); border-radius: 14px; padding: 20px; margin: 12px 0; }
+.state.error { border: 1px solid #e2a3a3; }
+.back { display: inline-block; padding: 10px 0; }
+.detail { background: rgba(255,255,255,.85); border-radius: 14px; padding: 20px; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 16px 0; }
+.detail dt { color: #5b6b7c; }
+.detail dd { margin: 0; font-weight: 600; }
+@media (max-width: 420px) { h1 { font-size: 1.5rem; } .filters .btn { flex: 1 1 100%; } }

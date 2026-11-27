@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WattSpot — Quezon City EV chargers</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:,">
+  <!-- React, ReactDOM and Babel from a CDN: no npm, no build step -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- The View has JSX, so Babel turns it into JavaScript. data-type="module" lets it import the other files. -->
+  <script type="text/babel" data-type="module" data-presets="react" src="Stations.js"></script>
+</body>
+</html>
