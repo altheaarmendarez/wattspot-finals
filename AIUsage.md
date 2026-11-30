@@ -1,13 +1,13 @@
 # AI Usage
 
-Tool: Claude (claude.ai), November 2026.
-
-## What I used it for
-
-- Supabase setup: writing `db/schema.sql` (the spec's tables plus Row Level Security, a read-only policy and `grant select` for the anon role) and `db/seed.sql` (10 stations).
-- Code: I coded my own version first, but it was incomplete, so Claude also drafted `StationsModel.js`, `StationsViewModel.js`, `Router.js`, `Stations.js`, `index.html` and `styles.css` in the MVVM layout the spec asks for. I compared them with mine so I could revise them and add what was needed to finish the submitted files.
-- Debugging: fixing a blank page caused by Babel 8 (the error was "Failed to resolve module specifier react/jsx-runtime"; the fix was pinning `@babel/standalone@7`), fixing the favicon 404, and fixing a "relation products does not exist" error (I had run the seed before the schema).
-- Predict-then-run: Claude helped me trace `availability()`. I ran all four calls myself in the Console, and the real output in the file is what my browser printed.
+| Date | Tool | What I asked for | What I kept or changed | How I checked it |
+| --- | --- | --- | --- | --- |
+| Nov 25–26 | Claude | Planning & restructuring: asked how to break down the Finals spec into steps and restructure our group's WattSpot idea to fit the `products` / `orders` / `order_items` schema | Kept the step order, and mapped Quezon City charging stations to products (area as category, rate as price, free plugs as stock) | Checked the final plan against every section of the spec before starting |
+| Nov 27 | Claude | Supabase setup & SQL debugging: asked for a step-by-step guide to set up my project, and help structuring and debugging `db/schema.sql` (spec tables, Row Level Security, read-only policy and `grant select` for anon) and `db/seed.sql` | Kept the SQL structure; the station records come from our group's WattSpot project | Ran both scripts in my Supabase SQL Editor and verified all 10 rows appeared in the Table Editor |
+| Nov 27 | Claude | Code: wrote my own version first, then had Claude draft `StationsModel.js`, `StationsViewModel.js`, `Router.js`, `Stations.js`, `index.html` and `styles.css` in the MVVM layout | Compared Claude's drafts against my original code so I could fix my bugs, revise the layout and finish the submitted files | Loaded every screen, tested search and the area filter, opened a valid and an invalid id, and verified the only `fetch` is inside the Model |
+| Nov 27 | Claude | Module error debugging: a blank page caused by "Failed to resolve module specifier react/jsx-runtime" | Pinned `@babel/standalone@7` in my HTML based on the fix | Reloaded the page and confirmed the UI rendered with a clean Console (aside from Babel's expected warning) |
+| Nov 27 | Claude | Database & 404 debugging: a "relation products does not exist" error and a missing favicon 404 | Fixed my execution order by running the schema before the seed, and added an empty favicon link | Re-ran both SQL files in order and reloaded the page with no 404 or relation errors |
+| Nov 27 | Claude | Predict-then-run: asked Claude for help working through `availability()` before running it | Ran all four calls myself and pasted the browser's real output | Screenshot in `docs/predict-then-run.png` |
 
 ## What I did myself
 
@@ -21,7 +21,6 @@ Tool: Claude (claude.ai), November 2026.
 
 ## What I checked
 
-- Every claim in the README matches the code (for example, the only `fetch` is in the Model).
 - The publishable key is the only key in the app, `config.js` is ignored by git, and it is not on GitHub.
 - The search for "mall" returned the same four stations in the Network tab and on the page.
 

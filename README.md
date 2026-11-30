@@ -2,7 +2,7 @@
 
 WattSpot is a directory of EV charging stations in Quezon City. This is my individual Finals storefront for ITMGT 45.03. It reads live station data from my own Supabase project and shows it on three screens, built with React loaded from a CDN (no build step).
 
-In the database, each station is a row in the `products` table: `name` is the station, `category` is the area, `price` is the rate in ₱ per kWh, and `stock` is the number of free plugs.
+The database has three tables: `products`, `orders` and `order_items`. Each station is a row in `products`: `name` is the station, `category` is the area, `price` is the rate in ₱ per kWh, and `stock` is the number of free plugs. `orders` and `order_items` stay empty for now and have no read policy.
 
 ## Screens
 
@@ -37,7 +37,7 @@ Every screen that loads data handles all four:
 
 ## Computed field
 
-`availability(stock)` turns the free-plug count into a label and a level for the badge: 0 gives "Full right now" (red), 1 gives "Only 1 plug free" (amber), and anything else gives "N plugs free" (green). It is not stored in the database. It is worked out in the ViewModel for every row.
+`availability(stock)` turns the free-plug count into a label and a level for the badge: 0 gives "Full right now" (red), 1 gives "Only 1 plug free" (amber), and anything else gives "N plugs free" (green). It is worked out in the ViewModel, not stored.
 
 ## Evidence in `docs/`
 
@@ -47,7 +47,7 @@ Every screen that loads data handles all four:
 
 ## Known limits
 
-- Babel runs in the browser, so the Console shows a warning about it. That is expected for a CDN setup.
+- Babel runs in the browser, so the Console shows its expected warning.
 - Free plugs are seed data, not live charger status.
 - A free Supabase project pauses after a week without use. If the page shows the error state, open the Supabase dashboard to wake it, then press Retry.
 
